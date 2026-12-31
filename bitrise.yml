@@ -1,0 +1,23 @@
+format_version: '13'
+
+project_type: ios
+
+workflows:
+  archive-ipa:
+    description: Build and export the Dark Reset IPA
+    steps:
+    - activate-ssh-key@4: {}
+    - git-clone@8: {}
+    - xcode-archive@5:
+        inputs:
+        - project_path: ThreeOneOSSix.xcodeproj
+        - scheme: 3106
+        - configuration: Release
+        - distribution_method: ad-hoc
+        - automatic_code_signing: api-key
+    - deploy-to-bitrise-io@2: {}
+
+meta:
+  bitrise.io:
+    stack: osx-xcode-latest
+    machine_type_id: g2-m1.4core
